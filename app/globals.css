@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5; /* Warm vintage sketch paper color */
+  --foreground: #2d201e; /* Ink-like soft charcoal brown */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-handwriting: var(--font-handwriting);
+  --font-sans: var(--font-handwriting); /* Override sans to Caveat */
+  --font-serif: var(--font-handwriting); /* Override serif to Caveat */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body, input, button, textarea, select {
+  font-family: var(--font-handwriting), cursive;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: url('/white-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden; /* Force fit to screen height, disable browser scroll */
+  height: 100dvh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Subtle vignette shadow to create physical parchment dimension */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(240, 233, 218, 0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Keyframes & Animations */
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-105vh) scale(1.1) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeart 18s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(254, 244, 245, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 63, 94, 0.25);
+  border-radius: 4px;
+}
+
+/* Clean hand-written typography fallbacks */
+.text-handwriting, .text-sans, .text-serif {
+  font-family: var(--font-handwriting), cursive;
 }
